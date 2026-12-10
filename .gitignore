@@ -1,0 +1,10 @@
+target/
+.idea/
+*.iml
+out/
+posters/*
+!posters/.gitkeep
+
+# Local database credentials
+db.properties
+src/main/resources/db.properties
