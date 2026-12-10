@@ -3,7 +3,6 @@ package com.twomuchdrama;
 import com.twomuchdrama.ui.LoginFrame;
 import com.twomuchdrama.util.UITheme;
 
-import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
 public class Main {
@@ -14,25 +13,9 @@ public class Main {
     public static void main(String[] args) {
         System.setProperty("awt.useSystemAAFontSettings", "on");
         System.setProperty("swing.aatext", "true");
-
-        System.out.println("Launching " + APP_NAME + " v" + VERSION + "...");
-
         SwingUtilities.invokeLater(() -> {
-            try {
-                UITheme.install();
-                LoginFrame loginFrame = new LoginFrame();
-                loginFrame.setVisible(true);
-                System.out.println(APP_NAME + " started successfully.");
-            } catch (Exception e) {
-                System.out.println("Startup error: " + e.getMessage());
-                JOptionPane.showMessageDialog(
-                        null,
-                        "Failed to start " + APP_NAME + ": " + e.getMessage(),
-                        "Startup Error",
-                        JOptionPane.ERROR_MESSAGE
-                );
-            }
+            UITheme.install();
+            new LoginFrame().setVisible(true);
         });
     }
 }
-
